@@ -1,0 +1,56 @@
+classDiagram
+    direction TB
+    class Entity {
+        <<abstract>>
+        #double x
+        #double y
+        #int size
+        #int hp
+        +tick()
+        +hit() boolean
+        +kill()
+        +isAlive() boolean
+        +moveToward(tx, ty, speed)
+    }
+    class Destroyer { -int kind  -double speed  -int fireTimer }
+    class Fire { -double seed }
+    class EcoWarrior { -Entity target  -int cooldown }
+    class Bullet { -Entity target }
+    class Bunker { -int hp }
+    class Particle
+    class FloatingText
+    class Scorch
+    class GameState { -List warriors  -List destroyers  -List fires  -int score  -int wave }
+    class Achievement { -String username  -int achievement  -int destroyer  -int fire }
+    class Database { +getConnection() Connection }
+    class AchievementModel { +getAll()  +ensureUser(u)  +getAchievement(u)  +addResult(u,d,f,a) }
+    class MenuContract { <<interface>> }
+    class GameContract { <<interface>> }
+    class MenuPresenter { +loadData()  +onPlay(u) }
+    class GamePresenter { +start(u)  +onMouseClick(x,y)  +onSpace() }
+    class GameLoop { <<Runnable>> +run() }
+    class MenuView { +showData(list)  +showToast(t) }
+    class GameView { +prepare()  +refresh()  +gameEnded(m,byUser) }
+    class MainFrame { +showGame(u)  +showMenu() }
+    class SoundManager { +playMusic(t)  +setVolume(v)  +toggleMute() }
+    Entity <|-- Destroyer
+    Entity <|-- Fire
+    Entity <|-- EcoWarrior
+    Entity <|-- Bullet
+    Entity <|-- Bunker
+    GameState *-- Bunker
+    GameState o-- Particle
+    GameState o-- FloatingText
+    GameState o-- Scorch
+    AchievementModel --> Database
+    AchievementModel ..> Achievement
+    MenuPresenter ..|> MenuContract
+    GamePresenter ..|> GameContract
+    MenuView ..|> MenuContract
+    GameView ..|> GameContract
+    GamePresenter *-- GameLoop
+    GamePresenter --> GameState
+    GamePresenter --> AchievementModel
+    MainFrame --> MenuView
+    MainFrame --> GameView
+    GameView ..> SoundManager

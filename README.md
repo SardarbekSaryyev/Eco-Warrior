@@ -6,7 +6,7 @@ Saya Sardarbek Saryyev dengan NIM 2521823 mengerjakan Tugas Masa Depan pada Mata
 
 ## Struktur File
 
-```
+```text
 EcoWarrior/
 ├── src/
 │   ├── Main.java
@@ -17,9 +17,11 @@ EcoWarrior/
 │   ├── view/          MainFrame, MenuView, GameView, GameViewSize, Art, Scenery, Draw,
 │   │                  FancyButton, Sprites
 │   └── sound/         SoundManager, Mixer, WavLoader
-├── assets/            gambar (png/jpg) dan CREDITS.txt
+├── assets/            gambar dan CREDITS.txt
 ├── lib/               mysql-connector-j (jar, diunduh sendiri)
 ├── docs/              Diagram.drawio, Diagram.mmd
+├── menu.png
+├── gameplay.png
 ├── database.sql
 ├── run.sh
 └── README.md
@@ -33,7 +35,7 @@ EcoWarrior/
 
 Kompilasi manual tanpa skrip:
 
-```
+```bash
 javac -d out $(find src -name "*.java")
 java -cp "out:lib/*" Main
 ```
@@ -105,7 +107,7 @@ Konsep OOP yang dipakai:
 
 - MySQL berjalan di MAMP dengan port 8889, user `root`, password `root`.
 - Satu permainan ditambahkan ke total: `destroyer`, `fire`, dan `achievement` (10/15/30 per destroyer sesuai jenis + 5 per api).
-- Semua gambar digambar lewat kode (Java2D) dan semua suara dibuat lewat kode, jadi tidak ada aset luar. Gambar sendiri yang ditaruh di folder `assets` akan menggantikan gambar bawaan.
+- Aset gambar dan suara disiapkan khusus untuk project ini. File aset yang digunakan dalam game disimpan di folder `assets`.
 
 ## Aset Gambar dan Kredit
 
@@ -113,8 +115,10 @@ Nama file gambar (png atau jpg) di folder `assets`: `background`, `menu_bg`, `ec
 
 Kredit aset (nama pembuat, sumber, lisensi) ditulis di `assets/CREDITS.txt` dan di bagian ini:
 
-- Tidak ada aset luar: gambar dan suara dibuat lewat kode oleh pembuat. Jika menambahkan gambar sendiri, tulis di sini.
+- Aset gambar dan suara dibuat khusus untuk project Eco Warrior.
 
 ## Dokumentasi
 
-(Tempel screenshot di sini.)
+![Menu](menu.png)
+
+![Gameplay](gameplay.png)
